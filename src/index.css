@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-primary: #FF0000;
+  --color-primary-glow: rgba(255, 0, 0, 0.3);
+  --color-dark-bg: #050505;
+  --color-dark-surface: rgba(20, 20, 20, 0.8);
+  --color-glass-border: rgba(255, 255, 255, 0.1);
+  --color-text-secondary: #999999;
+}
+
+@layer base {
+  html, body {
+    @apply bg-[var(--color-dark-bg)] text-white font-sans antialiased overflow-hidden select-none;
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-[var(--color-dark-surface)] backdrop-blur-xl border border-[var(--color-glass-border)] rounded-2xl shadow-2xl;
+  }
+  
+  .red-glow {
+    box-shadow: 0 0 20px var(--color-primary-glow);
+  }
+
+  .red-glow-strong {
+    box-shadow: 0 10px 40px var(--color-primary-glow);
+  }
+}
+
+.atmosphere {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 50% 50%, #1a0505 0%, #050505 70%);
+  z-index: -1;
+}
+
+.glow-spot {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  background: var(--color-primary);
+  filter: blur(150px);
+  opacity: 0.15;
+  border-radius: 50%;
+  bottom: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: -1;
+}
+
+/* Animations */
+@keyframes breathing {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.05); opacity: 1; }
+}
+
+.animate-breathing {
+  animation: breathing 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
