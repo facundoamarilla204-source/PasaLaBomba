@@ -35,11 +35,18 @@ export default function MainLayout({ children }: MainLayoutProps) {
       </main>
 
       {/* Subtle UI Accents */}
-      <div className="fixed top-8 left-8 z-50 pointer-events-none">
+      <div className="fixed top-8 left-8 z-50 pointer-events-none hidden md:block">
         <div className="text-red-600/30 font-mono text-[10px] tracking-[0.5em] uppercase">
           Ignis: Tactical Device // Local
         </div>
       </div>
+
+      {/* Global Footer */}
+      <footer className="absolute bottom-4 z-50 w-full text-center pointer-events-none">
+        <div className="text-white/20 font-mono text-[8px] md:text-[9px] tracking-[0.4em] uppercase transition-colors pointer-events-auto cursor-default select-none">
+          Diseñado por <span className="text-red-600/40 font-bold hover:text-red-600/70 transition-colors">Facundo Amarilla</span>
+        </div>
+      </footer>
     </div>
   );
 }
