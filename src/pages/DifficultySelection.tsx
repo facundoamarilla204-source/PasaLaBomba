@@ -55,7 +55,8 @@ export default function DifficultySelection() {
 
                 {isActive && (
                   <motion.div 
-                    layoutId="active-dot"
+                    initial={{ scale: 0, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
                     className="absolute bottom-3 right-3 w-2 h-2 bg-red-600 rounded-full shadow-[0_0_6px_rgba(255,0,0,0.8)]"
                   />
                 )}
