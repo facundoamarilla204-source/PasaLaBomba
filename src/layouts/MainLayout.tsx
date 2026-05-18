@@ -23,10 +23,10 @@ export default function MainLayout({ children }: MainLayoutProps) {
         <AnimatePresence mode="wait">
           <motion.div
             key={location.pathname}
-            initial={{ opacity: 0, scale: 0.95, filter: 'blur(10px)' }}
+            initial={{ opacity: 0, scale: 0.98, filter: 'blur(4px)' }}
             animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
-            exit={{ opacity: 0, scale: 1.05, filter: 'blur(10px)' }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            exit={{ opacity: 0, scale: 1.02, filter: 'blur(4px)' }}
+            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
             className="w-full flex-1 flex flex-col items-center justify-center overflow-hidden"
           >
             {children}
